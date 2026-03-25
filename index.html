@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ariel Giron — Web Design & Development</title>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Manrope:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+:root {
+  --bg: #0b0b0f;
+  --surface: #131318;
+  --border: #1e1e26;
+  --accent: #e8e4dd;
+  --dim: #5a5a6a;
+  --muted: #3a3a48;
+  --warm: #c4b08f;
+}
+
+body {
+  font-family: 'Manrope', sans-serif;
+  background: var(--bg);
+  color: var(--accent);
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Subtle grid texture */
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background-image:
+    linear-gradient(rgba(255,255,255,0.012) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255,255,255,0.012) 1px, transparent 1px);
+  background-size: 60px 60px;
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* Ambient glow */
+body::after {
+  content: '';
+  position: fixed;
+  top: -30%;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 800px;
+  height: 800px;
+  background: radial-gradient(circle, rgba(196,176,143,0.04) 0%, transparent 70%);
+  pointer-events: none;
+  z-index: 0;
+}
+
+main {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  max-width: 720px;
+  padding: 3rem 2rem;
+}
+
+/* ═══════ HEADER ═══════ */
+.eyebrow {
+  font-size: 0.65rem;
+  font-weight: 600;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin-bottom: 2.5rem;
+  opacity: 0;
+  animation: fadeUp 0.6s 0.1s forwards;
+}
+
+.eyebrow span {
+  display: inline-block;
+  width: 24px;
+  height: 1px;
+  background: var(--muted);
+  vertical-align: middle;
+  margin-right: 12px;
+}
+
+h1 {
+  font-family: 'Instrument Serif', serif;
+  font-size: clamp(3.2rem, 8vw, 5rem);
+  font-weight: 400;
+  line-height: 1.05;
+  letter-spacing: -0.03em;
+  color: var(--accent);
+  margin-bottom: 0.25rem;
+  opacity: 0;
+  animation: fadeUp 0.8s 0.2s forwards;
+}
+
+h1 em {
+  font-style: italic;
+  color: var(--warm);
+}
+
+.role {
+  font-size: 1.1rem;
+  font-weight: 300;
+  color: var(--dim);
+  margin-top: 1rem;
+  letter-spacing: 0.01em;
+  opacity: 0;
+  animation: fadeUp 0.8s 0.35s forwards;
+}
+
+/* ═══════ DIVIDER ═══════ */
+.divider {
+  width: 100%;
+  height: 1px;
+  background: var(--border);
+  margin: 3rem 0;
+  position: relative;
+  opacity: 0;
+  animation: fadeIn 0.8s 0.5s forwards;
+}
+
+.divider::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 60px;
+  height: 1px;
+  background: var(--warm);
+}
+
+/* ═══════ SERVICES ═══════ */
+.services {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1px;
+  background: var(--border);
+  border: 1px solid var(--border);
+  margin-bottom: 3rem;
+  opacity: 0;
+  animation: fadeUp 0.8s 0.55s forwards;
+}
+
+.service {
+  background: var(--bg);
+  padding: 1.75rem;
+  transition: background 0.4s;
+}
+
+.service:hover {
+  background: var(--surface);
+}
+
+.service-label {
+  font-size: 0.62rem;
+  font-weight: 600;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin-bottom: 0.5rem;
+}
+
+.service-name {
+  font-family: 'Instrument Serif', serif;
+  font-size: 1.2rem;
+  color: var(--accent);
+  font-weight: 400;
+}
+
+/* ═══════ CONTACT ═══════ */
+.contact {
+  opacity: 0;
+  animation: fadeUp 0.8s 0.7s forwards;
+}
+
+.contact-label {
+  font-size: 0.62rem;
+  font-weight: 600;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin-bottom: 1.25rem;
+}
+
+.contact-links {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.contact-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.75rem;
+  color: var(--dim);
+  text-decoration: none;
+  font-size: 0.95rem;
+  font-weight: 400;
+  transition: color 0.3s;
+  width: fit-content;
+}
+
+.contact-link:hover {
+  color: var(--warm);
+}
+
+.contact-link::before {
+  content: '';
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--muted);
+  transition: background 0.3s;
+  flex-shrink: 0;
+}
+
+.contact-link:hover::before {
+  background: var(--warm);
+}
+
+/* ═══════ FOOTER ═══════ */
+footer {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  max-width: 720px;
+  padding: 0 2rem 3rem;
+  opacity: 0;
+  animation: fadeIn 0.8s 0.9s forwards;
+}
+
+.footer-line {
+  width: 100%;
+  height: 1px;
+  background: var(--border);
+  margin-bottom: 1.5rem;
+}
+
+.footer-text {
+  font-size: 0.72rem;
+  color: var(--muted);
+  letter-spacing: 0.05em;
+}
+
+/* ═══════ ANIMATIONS ═══════ */
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+/* ═══════ RESPONSIVE ═══════ */
+@media (max-width: 540px) {
+  .services { grid-template-columns: 1fr; }
+  main { padding: 2rem 1.5rem; }
+  footer { padding: 0 1.5rem 2rem; }
+}
+</style>
+</head>
+<body>
+
+<main>
+  <div class="eyebrow"><span></span>Available for projects</div>
+  <h1>Ariel<br><em>Giron</em></h1>
+  <div class="role">Web Design & Development</div>
+
+  <div class="divider"></div>
+
+  <div class="services">
+    <div class="service">
+      <div class="service-label">01</div>
+      <div class="service-name">Website Design</div>
+    </div>
+    <div class="service">
+      <div class="service-label">02</div>
+      <div class="service-name">Web Development</div>
+    </div>
+    <div class="service">
+      <div class="service-label">03</div>
+      <div class="service-name">Landing Pages</div>
+    </div>
+    <div class="service">
+      <div class="service-label">04</div>
+      <div class="service-name">Maintenance</div>
+    </div>
+  </div>
+
+  <div class="contact">
+    <div class="contact-label">Get in touch</div>
+    <div class="contact-links">
+      <a href="mailto:contact@arielgiron.com" class="contact-link">contact@arielgiron.com</a>
+      <a href="https://github.com/lilburnvictam-hub" class="contact-link">github.com/lilburnvictam-hub</a>
+    </div>
+  </div>
+</main>
+
+<footer>
+  <div class="footer-line"></div>
+  <div class="footer-text">&copy; 2026 Ariel Giron. All rights reserved.</div>
+</footer>
+
+</body>
+</html>
